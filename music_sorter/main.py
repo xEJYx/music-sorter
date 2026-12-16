@@ -8,7 +8,7 @@ import tempfile
 import wave
 from pathlib import Path
 
-from .config import VERSION, load_config, load_translations
+from .config import VERSION, ensure_local_files, load_config, load_translations
 
 
 def _make_wav(path: Path) -> None:
@@ -162,6 +162,8 @@ def main(argv=None) -> int:
     parser.add_argument("--self-test", action="store_true",
                         help="синтетический тест сортировщика во временной папке")
     args = parser.parse_args(argv)
+
+    ensure_local_files()  # портабл: lang/ и config.json рядом с exe при первом запуске
 
     if args.self_test:
         return run_self_test()

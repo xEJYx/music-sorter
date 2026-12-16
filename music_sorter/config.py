@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-VERSION = "3.5.0"
+VERSION = "1.0.0"
 EXTENSIONS = {'.mp3', '.flac', '.dsf', '.dff', '.m4a', '.wav'}
 
 # Динамическое определение рабочей директории (рядом с exe или с пакетом)
@@ -80,15 +80,56 @@ FALLBACK_TRANSLATIONS = {
 }
 
 
+def _bundled_lang_dir() -> Path | None:
+    """Папка lang/, вшитая в exe PyInstaller (sys._MEIPASS), если есть."""
+    if getattr(sys, "frozen", False):
+        meipass = getattr(sys, "_MEIPASS", None)
+        if meipass:
+            candidate = Path(meipass) / "lang"
+            if candidate.is_dir():
+                return candidate
+    return None
+
+
+def ensure_local_files() -> None:
+    """При первом запуске портабл-версии раскладывает файлы рядом с exe:
+    lang/ru.json и lang/en.json — чтобы пользователь мог их править,
+    и config.json с настройками по умолчанию.
+    """
+    try:
+        if not LANG_DIR.exists():
+            src = _bundled_lang_dir()
+            if src is not None:
+                LANG_DIR.mkdir(parents=True, exist_ok=True)
+                for f in src.glob("*.json"):
+                    (LANG_DIR / f.name).write_bytes(f.read_bytes())
+            else:
+                # Разработческий запуск без папки lang — создаём из встроенного fallback
+                LANG_DIR.mkdir(parents=True, exist_ok=True)
+                for name, pack in FALLBACK_TRANSLATIONS.items():
+                    (LANG_DIR / f"{name}.json").write_text(
+                        json.dumps({"_name": name, **pack}, ensure_ascii=False, indent=4),
+                        encoding="utf-8")
+        if not CONFIG_FILE.exists():
+            CONFIG_FILE.write_text(json.dumps(DEFAULT_CONFIG, ensure_ascii=False, indent=4),
+                                   encoding="utf-8")
+    except Exception:
+        pass  # read-only расположение — программа всё равно работает на fallback
+
+
 def _load_lang_dir() -> dict:
     """Читает языковые пакеты из папки lang/ (каждый *.json — один язык).
 
+    Приоритет: lang/ рядом с программой -> lang/ внутри exe -> встроенный fallback.
     Имя языка берётся из поля "_name" файла, при его отсутствии — из имени файла.
     Битые файлы пропускаются.
     """
     langs = {}
-    if LANG_DIR.is_dir():
-        for f in sorted(LANG_DIR.glob("*.json")):
+    search_dirs = [LANG_DIR, _bundled_lang_dir()]
+    for directory in search_dirs:
+        if directory is None or not directory.is_dir():
+            continue
+        for f in sorted(directory.glob("*.json")):
             try:
                 data = json.loads(f.read_text(encoding="utf-8"))
                 if isinstance(data, dict):

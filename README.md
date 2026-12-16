@@ -40,6 +40,17 @@ In VS Code: open the project folder and press F5 → "Music Sorter (GUI)".
 4. The track is checked for **duplicates** by artist + title in the target folder.
 5. Empty folders in the source directory can be cleaned up automatically (`clean_source`).
 
+## Building a portable Windows exe
+
+```powershell
+uv sync
+uv run pyinstaller packaging/music-sorter.spec
+```
+
+Produces `dist/music-sorter.exe` — a single windowed executable with the icon and
+`lang/` embedded. On first run it creates `lang/` and `config.json` next to itself
+(so users can edit translations and settings), then works out of the box.
+
 ## Adding a language
 
 1. Copy `lang/en.json` to `lang/<code>.json`.
