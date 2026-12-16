@@ -17,7 +17,7 @@ translations.json
 # Build artifacts
 build/
 dist/
-*.spec
+/*.spec
 
 # OS noise
 Thumbs.db
