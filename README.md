@@ -1,6 +1,10 @@
 # Music Sorter
 
+![Music Sorter GUI](assets/screenshot.png)
+
 A desktop utility that automatically organizes a local music library: it sorts tracks into artist folders, separates FLAC and DSD zones, detects duplicates and handles multi-artist tracks (featuring / collaborations) correctly. GUI with two interface languages (English / Русский).
+
+> 🤖 **Transparency note:** this project was developed with heavy assistance from AI (Kimi coding agent) — architecture, implementation, debugging, tests, docs and release tooling. The author reviewed, tested and owns all of the code. We state this openly rather than let it be "discovered": judge the project by its code and usefulness.
 
 > ⚠️ **Back up your library before the first real run.** The sorter *moves* files. Start with a dry run and check the plan it prints.
 
@@ -109,3 +113,5 @@ uv run python -m music_sorter --self-test
 ## Лицензия
 
 MIT — см. [LICENSE](LICENSE).
+
+> 🤖 Проект разработан при активной помощи ИИ (агент Kimi): архитектура, код, отладка, тесты, документация и сборка релиза. Автор ревьюил, тестировал и отвечает за весь код. Пишем об этом открыто, а не ждём, пока «вскроют»: оценивайте проект по коду и пользе.
