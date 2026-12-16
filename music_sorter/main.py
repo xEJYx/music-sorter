@@ -154,6 +154,13 @@ def run_cli_dry_run() -> int:
 
 
 def main(argv=None) -> int:
+    # Кириллица в логах падает на консолях с узкой кодировкой (cp1252 и т.п.)
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(errors="replace")
+        except Exception:
+            pass
+
     parser = argparse.ArgumentParser(prog="music-sorter",
                                      description="Утилита сортировки аудиотеки (GUI по умолчанию)")
     parser.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
