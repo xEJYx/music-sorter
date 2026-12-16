@@ -1,0 +1,26 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Music Sorter (GUI)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "music_sorter",
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "Music Sorter (self-test)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "music_sorter",
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "args": ["--self-test"],
+            "console": "integratedTerminal",
+            "justMyCode": true
+        }
+    ]
+}

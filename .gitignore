@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environment
+.venv/
+
+# Local user config (contains personal paths) — never commit
+config.json
+translations.json
+
+# Library tag cache files (created next to / inside a music library)
+.music_sorter_cache.json
+.music_sorter_cache_*.json
+
+# Build artifacts
+build/
+dist/
+*.spec
+
+# OS noise
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local archives
+*.zip
